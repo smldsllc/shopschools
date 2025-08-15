@@ -1,0 +1,33 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:web\" \"npm:dev:server\"",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:server": "npm run dev -w apps/server",
+    "build": "npm run build -w packages/types && npm run build -w apps/web && npm run build -w apps/server",
+    "start": "npm run start -w apps/server"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smldsllc/shopschools.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/smldsllc/shopschools/issues"
+  },
+  "homepage": "https://github.com/smldsllc/shopschools#readme",
+  "private": "true",
+  "workspaces": [
+    "apps/web",
+    "apps/server",
+    "packages/types"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
